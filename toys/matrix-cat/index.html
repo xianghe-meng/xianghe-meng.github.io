@@ -1166,14 +1166,14 @@ function selectMode(id){
  if(!Object.hasOwn(modes,id))return;
  stopExperiment();pendingMode=null;again=false;
  if(id===modeId){go(1);return}
- if(progress>0&&!reduced.matches){
-  pendingMode=id;goal=0;svdButton.setAttribute('aria-pressed','false');
-  if(!animation)animation=requestAnimationFrame(advance);
-  return
+ // A rapid second choice replaces the queue, not the row currently in flight.
+ if(exchange||(progress>0&&progress<1)){
+  go(1);pendingMode=id;return
  }
  activateMode(id)
 }
 function activateMode(id){
+ if(progress===1&&!reduced.matches)beginExchange();
  modeId=id;pendingMode=null;state=initialState();updateTag();
  buildControls();clearFold();
  for(const f of factors){f.last=null;f.group.classList.remove('unavailable');f.caption.textContent='';f.group.style.filter=''}
@@ -1363,7 +1363,8 @@ function measureScene(){
   const [cx,cy,size]=signs[i];el.style.width=el.style.height=size+'px';
   el.style.left=(cx-size/2)+'px';el.style.top=(cy-size/2)+'px';
  });
- layout={w,h,top,portrait,n,side,block,slots,targets,catSize,editSize,rowGap};
+ if(exchange&&(exchange.from.w!==w||exchange.from.h!==h))endExchange();
+ layout={w,h,top,portrait,n,side,block,slots,targets,catSize,editSize,rowGap,signs,classic,product:!!mode.product};
  for(const f of factors){
   f.group.classList.toggle('solo',n===1);
   f.group.style.width=side+'px';f.model.style.height=side+'px';f.matrix.style.width=mat+'px';
@@ -1420,13 +1421,22 @@ function positionScene(){
   el.style.visibility=k?'visible':'hidden';el.style.opacity=k;
   el.style.transform='scale('+( .68+.32*k )+')';
  });
+ if(exchange)positionExchange();
 }
 function advance(now){
  const dt=lastTime===null?0:Math.min(64,now-lastTime);lastTime=now;
- const amount=reduced.matches?1:dt*Number(speedControl.value)/(pendingMode?320:modeId==='svd'?1450:720);
- progress+=Math.sign(goal-progress)*Math.min(amount,Math.abs(goal-progress));positionScene();
+ const elapsed=dt*Number(speedControl.value);
+ if(exchange){
+  exchange.p=reduced.matches?1:clamp01(exchange.p+elapsed/620);
+  if(exchange.p<1){positionExchange();animation=requestAnimationFrame(advance);return}
+  endExchange();
+ }else{
+  const amount=reduced.matches?1:elapsed/(modeId==='svd'?1450:720);
+  progress+=Math.sign(goal-progress)*Math.min(amount,Math.abs(goal-progress));
+ }
+ positionScene();
  if(progress===goal){
-  if(pendingMode&&goal===0){animation=0;lastTime=null;activateMode(pendingMode);return}
+  if(pendingMode&&goal===1){animation=0;lastTime=null;activateMode(pendingMode);return}
   if(again&&goal===0){again=false;route=styleSelect.selectedIndex;goal=1;refreshFactors(true)}
   else{animation=0;lastTime=null;return}
  }
@@ -1445,6 +1455,67 @@ bindTap(svdButton,()=>{setMenu(false);go(svdButton.getAttribute('aria-pressed')=
 document.querySelector('#replay-svd').onclick=()=>go(1,true);
 speedControl.oninput=()=>speedReadout.textContent=Number(speedControl.value).toFixed(2).replace(/0$/,'')+'×';
 window.addEventListener('resize',measureScene);
+
+;
+// Only a change between two open views uses this track. The editable objects
+// stay live, outside it. One frozen outgoing row is discarded after the slide.
+const track=document.createElement('div'),liveRow=document.createElement('div');
+track.className='factor-track';
+track.style.cssText='position:fixed;inset:0;pointer-events:none;contain:layout';
+liveRow.style.cssText='position:absolute;inset:0';
+track.append(liveRow);
+let exchange=null;
+function beginExchange(){
+ // WebGL clears its drawing buffer after compositing. Redraw and copy in this
+ // task, keeping SVG matrices, shadows and rank/eigen overlays intact.
+ refreshFactors(true);
+ // Install the clip only while switching. Keep the original compositing
+ // layers (and WebGL contexts) for the resting layout and shelf flight.
+ liveRow.append(...factors.map(f=>f.group),marks[0],marks[1]);
+ marks[2].before(track);
+ const oldRow=liveRow.cloneNode(true);
+ oldRow.setAttribute('aria-hidden','true');
+ oldRow.querySelectorAll('canvas').forEach((copy,i)=>{
+  if(i<layout.n)copy.getContext('2d').drawImage(factors[i].surface,0,0)
+ });
+ track.prepend(oldRow);
+ exchange={from:layout,oldRow,p:0};
+}
+function endExchange(){
+ exchange.oldRow.remove();exchange=null;
+ marks[2].before(...liveRow.children);track.remove();
+ liveRow.style.transform=liveRow.style.opacity=track.style.maskImage='';
+}
+function positionExchange(){
+ const {from,oldRow,p}=exchange,to=layout;
+ const k=ease(p),lerp=(a,b)=>mix(a,b,k);
+ // Interpolate the two expanded layouts directly. Equal-sized modes hold
+ // exactly still, including the separator and the three draggable letters.
+ for(const [i,[el,x,y,width]] of to.targets.entries()){
+  const [,ax,ay,aw]=from.targets[i],home=el.home;
+  place(el,lerp(ax,x)-home.x,lerp(ay,y)-home.y,lerp(aw,width)/home.width)
+ }
+ const boost=s=>Math.min(2.05,Math.max(1.15,375/s));
+ stage.style.setProperty('--letter-boost',lerp(boost(from.catSize),boost(to.catSize)));
+ const [x,y,size]=to.signs[2],[ax,ay,aw]=from.signs[2],separator=marks[2];
+ const flip=from.product!==to.product;
+ separator.firstChild.setAttribute('d',(p<.5?from:to).product?equalPath:arrowPath);
+ const scale=lerp(aw,size)/size;
+ separator.style.transform='translate3d('+((ax-x)*(1-k))+'px,'+((ay-y)*(1-k))+'px,0) scale('+scale+','+scale*(flip?ease(clamp01(Math.abs(p-.5)*5)):1)+')';
+ // The end of the old row and start of the next travel together. The
+ // feathered aperture follows the moving equation, never crossing the cat.
+ const left=l=>l.slots[0].x,right=l=>l.slots[l.n-1].x+l.side;
+ const pad=Math.min(22,to.w*.018),stride=right(from)-left(to)+2*pad;
+ const a=lerp(left(from),left(to)),b=lerp(right(from),right(to));
+ // Taper the edges during travel only, so no caption or digit is clipped at rest.
+ const fade=4*k*(1-k),soft=Math.min(64,(b-a)*.16)*fade;
+ const margin=to.portrait?pad:Math.min(pad,Math.max(0,a-lerp(ax,x)-lerp(aw,size)/2-4));
+ track.style.maskImage='linear-gradient(to right,transparent '+(a-margin)+'px,#000 '+(a+soft)+'px,#000 '+(b-soft)+'px,transparent '+(b+pad)+'px)';
+ oldRow.style.opacity=1-ease(clamp01((p-.22)/.59));
+ liveRow.style.opacity=ease(clamp01((p-.18)/.57));
+ if(from.classic&&!to.classic)modeBar(.62+.38*ease(clamp01((p-.16)/.78)));
+ place(oldRow,-stride*k,0);place(liveRow,stride*(1-k),0);
+}
 
 ;
 // Hints follow the real editable cell. They never synthesize input or touch A.
@@ -1631,7 +1702,9 @@ function initShelfFlight(){
   // Hold the current SVD layout. Only the original cat travels back to the shelf.
   const carry=motion?.axis?{axis:motion.axis,
    speed:motion.speed*(Math.exp(-motion.k*Math.min(motion.duration,(performance.now()-motion.start)/1000))-Math.exp(-motion.k*motion.duration))}:null;
-  cancelAnimationFrame(animation);animation=0;stop();prepare();
+  cancelAnimationFrame(animation);animation=0;stop();
+  if(exchange)bits.push(exchange.oldRow);
+  prepare();
   const yaw=spot.front;
   const offset=pose(yaw,pitch);
   const plan=homePlan([mul(transpose(offset),solution[0]),solution[1],solution[2]]);
