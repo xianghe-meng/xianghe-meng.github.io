@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="white">
 <title>XiangHe0411</title>
-<meta name="description" content="Animator of math, builder of software">
+<meta name="description" data-zh-description="视频作者&amp;代码写者" content="Animator of math, builder of software">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 4 12 8Q16 7 20 8L29 4V19C29 32 3 32 3 19Z'/%3E%3Cpath fill='white' d='M10 14h2v6h-2zM20 14h2v6h-2z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -120,6 +120,31 @@ h1{font-size:25px;margin:10px 0 4px}.bio{font-size:13px}.links{gap:11px;margin:9
 #size{font-size:11px;margin-top:6px;padding-top:6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#language{position:fixed;z-index:4;display:flex;align-items:center;gap:0;height:40px;user-select:none;
+ font:600 12px/1 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap;color:#b2b2b2}
+#language button{display:grid;place-items:center;min-width:40px;height:40px;cursor:pointer;padding:0 6px;
+ font:inherit;letter-spacing:.015em;border:none;background:none;color:#686868;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#language button[aria-pressed=true]{color:#111;font-weight:800}
+#language button:focus-visible{outline:2px solid #1969cf;outline-offset:-3px;border-radius:8px}
+#language span{font-weight:400;font-size:12px;pointer-events:none}
+@media(hover:hover){#language button:hover{color:#000;text-decoration:underline;text-underline-offset:4px}}
+#language{top:max(17px,env(safe-area-inset-top));right:max(65px,calc(env(safe-area-inset-right) + 47px));transition:opacity .22s var(--ease)}
+body:has(dialog[open]) #language{opacity:0;pointer-events:none}
+@media(max-width:840px) and (orientation:portrait),(max-width:650px){
+ #language{right:58px;top:max(10px,env(safe-area-inset-top))}
+}
+@media(max-width:920px) and (orientation:landscape) and (min-width:651px){
+ #language{right:49px;top:5px}
+}
+:lang(en) #debug .option{line-height:1.25}
+:lang(en) #debug .line{font-size:13px;gap:6px}
+:lang(en) #motion label{font-size:12px}
+:lang(en) #debug #copy,:lang(en) #debug #reset{padding-inline:10px}
+@media(max-width:920px) and (max-height:500px){
+ :lang(en) #debug .line{font-size:11px}
+ :lang(en) #debug .line button{padding-inline:5px}
+}
+
 </style>
 </head>
 <body>
@@ -128,46 +153,101 @@ h1{font-size:25px;margin:10px 0 4px}.bio{font-size:13px}.links{gap:11px;margin:9
 <section class="profile" aria-labelledby="person">
 <img class="portrait" width="88" height="88" src="img/portrait.webp" alt="">
 <h1 id="person">XiangHe0411</h1>
-<p class="bio" lang="en">Animator of math, builder of software</p>
-<nav class="links" aria-label="个人主页">
+<p class="bio" data-zh="视频作者&amp;代码写者">Animator of math, builder of software</p>
+<nav class="links" aria-label="Social profiles" data-zh-label="个人主页">
 <a href="https://x.com/xianghe_0411" target="_blank" rel="noopener noreferrer" aria-label="X @xianghe_0411"><svg aria-hidden="true"><use href="#x"/></svg>@xianghe_0411</a>
 <a href="https://github.com/xianghe-meng" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
 </nav>
-<div class="channels"><div class="channel"><strong>鹤0411</strong><nav class="platforms" aria-label="鹤0411"><a href="https://www.youtube.com/@crane0411" target="_blank" rel="noopener noreferrer" title="鹤0411 · YouTube" aria-label="鹤0411 · YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://space.bilibili.com/3546861902236469" target="_blank" rel="noopener noreferrer" title="鹤0411 · 哔哩哔哩" aria-label="鹤0411 · 哔哩哔哩"><svg aria-hidden="true"><use href="#bilibili"/></svg></a><a href="https://www.douyin.com/user/MS4wLjABAAAAI_GARlberC2BccSGo45Aork563OLs8SQgyjjxfibfNE" target="_blank" rel="noopener noreferrer" title="鹤0411 · 抖音" aria-label="鹤0411 · 抖音"><svg aria-hidden="true"><use href="#tiktok"/></svg></a></nav></div><div class="channel"><strong>老鹤0411</strong><nav class="platforms" aria-label="老鹤0411"><a href="https://www.youtube.com/@xianghemon4597" target="_blank" rel="noopener noreferrer" title="老鹤0411 · YouTube" aria-label="老鹤0411 · YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://space.bilibili.com/3690981465524394" target="_blank" rel="noopener noreferrer" title="老鹤0411 · 哔哩哔哩" aria-label="老鹤0411 · 哔哩哔哩"><svg aria-hidden="true"><use href="#bilibili"/></svg></a><a href="https://www.douyin.com/user/MS4wLjABAAAAP915Tc4xNPL9qILs2Sm2zOLCQ4NnUmkxM2H0WdCq5gY" target="_blank" rel="noopener noreferrer" title="老鹤0411 · 抖音" aria-label="老鹤0411 · 抖音"><svg aria-hidden="true"><use href="#tiktok"/></svg></a></nav></div></div>
+<div class="channels"><div class="channel"><strong>鹤0411</strong><nav class="platforms" aria-label="鹤0411"><a href="https://www.youtube.com/@crane0411" target="_blank" rel="noopener noreferrer" title="鹤0411 · YouTube" data-zh-title="鹤0411 · YouTube" aria-label="鹤0411 · YouTube" data-zh-label="鹤0411 · YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://space.bilibili.com/3546861902236469" target="_blank" rel="noopener noreferrer" title="鹤0411 · Bilibili" data-zh-title="鹤0411 · 哔哩哔哩" aria-label="鹤0411 · Bilibili" data-zh-label="鹤0411 · 哔哩哔哩"><svg aria-hidden="true"><use href="#bilibili"/></svg></a><a href="https://www.douyin.com/user/MS4wLjABAAAAI_GARlberC2BccSGo45Aork563OLs8SQgyjjxfibfNE" target="_blank" rel="noopener noreferrer" title="鹤0411 · Douyin" data-zh-title="鹤0411 · 抖音" aria-label="鹤0411 · Douyin" data-zh-label="鹤0411 · 抖音"><svg aria-hidden="true"><use href="#tiktok"/></svg></a></nav></div><div class="channel"><strong>老鹤0411</strong><nav class="platforms" aria-label="老鹤0411"><a href="https://www.youtube.com/@xianghemon4597" target="_blank" rel="noopener noreferrer" title="老鹤0411 · YouTube" data-zh-title="老鹤0411 · YouTube" aria-label="老鹤0411 · YouTube" data-zh-label="老鹤0411 · YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://space.bilibili.com/3690981465524394" target="_blank" rel="noopener noreferrer" title="老鹤0411 · Bilibili" data-zh-title="老鹤0411 · 哔哩哔哩" aria-label="老鹤0411 · Bilibili" data-zh-label="老鹤0411 · 哔哩哔哩"><svg aria-hidden="true"><use href="#bilibili"/></svg></a><a href="https://www.douyin.com/user/MS4wLjABAAAAP915Tc4xNPL9qILs2Sm2zOLCQ4NnUmkxM2H0WdCq5gY" target="_blank" rel="noopener noreferrer" title="老鹤0411 · Douyin" data-zh-title="老鹤0411 · 抖音" aria-label="老鹤0411 · Douyin" data-zh-label="老鹤0411 · 抖音"><svg aria-hidden="true"><use href="#tiktok"/></svg></a></nav></div></div>
 </section>
-<section class="display" aria-label="玩具架">
+<section class="display" aria-label="Toy shelf" data-zh-label="玩具架">
 <img class="furniture" alt="" draggable="false">
 <canvas id="hatching" aria-hidden="true" hidden></canvas>
-<button class="toy" id="cat" aria-label="打开小猫与矩阵" hidden>
+<button class="toy" id="cat" aria-label="Open Matrix Cat" data-zh-label="打开小猫与矩阵" hidden>
 <img src="img/feline.webp" alt="" draggable="false">
 <canvas id="spin" aria-hidden="true" hidden></canvas>
-<span class="name">小猫与矩阵<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2.8 2H10v7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+<span class="name"><span data-zh="小猫与矩阵">Matrix Cat</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2.8 2H10v7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
 </section>
 </main>
-<button id="switch" aria-label="打开玩具架调试菜单" title="Debug · D" aria-expanded="false" aria-controls="debug">
+<div id="language" role="group" aria-label="Language" data-zh-label="界面语言">
+ <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
+ <span aria-hidden="true">/</span>
+ <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh" aria-pressed="false">中文</button>
+</div>
+<button id="switch" aria-label="Open shelf settings" data-zh-label="打开玩具架调试菜单" title="Debug · D" aria-expanded="false" aria-controls="debug">
 <svg viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-linecap="round" stroke-width="1.8" fill="none"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></g></svg>
 </button>
-<aside id="debug" hidden aria-label="玩具架设计选项">
-<div id="handle"><b>玩具架 · Debug</b><button class="close" aria-label="关闭调试菜单"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
-<div id="designs" aria-label="款式"></div>
-<div class="line"><span>小猫位置</span><div id="slots" aria-label="在架子上选一个位置"></div></div>
-<label class="line" for="scale">小猫大小<input id="scale" type="range" min="66" max="108" step="1"><output id="percent"></output></label>
-<details id="motion"><summary>动画参数</summary>
-<label class="line">排线帧率<input id="hertz" type="range" min="0" max="12" step="1"><output></output></label>
-<label class="line">左右摆幅<input id="sway" type="range" min="0" max="32" step="1"><output></output></label>
-<label class="line">往返周期<input id="period" type="range" min="3" max="12" step=".5"><output></output></label>
-<label class="line">悬停转速<input id="fast" type="range" min="10" max="72" step="1"><output></output></label>
-<label class="line">悬浮高度<input id="lift" type="range" min="0" max="12" step="1"><output></output></label>
+<aside id="debug" hidden aria-label="Shelf settings" data-zh-label="玩具架设计选项">
+<div id="handle"><b data-zh="玩具架 · Debug">Shelf settings</b><button class="close" aria-label="Close settings" data-zh-label="关闭调试菜单"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="designs" aria-label="Shelf styles" data-zh-label="款式"></div>
+<div class="line"><span data-zh="小猫位置">Cat position</span><div id="slots" aria-label="Choose a shelf slot" data-zh-label="在架子上选一个位置"></div></div>
+<label class="line" for="scale"><span data-zh="小猫大小">Cat size</span><input id="scale" type="range" min="66" max="108" step="1"><output id="percent"></output></label>
+<details id="motion"><summary data-zh="动画参数">Motion</summary>
+<label class="line"><span data-zh="排线帧率">Hatching</span><input id="hertz" type="range" min="0" max="12" step="1"><output></output></label>
+<label class="line"><span data-zh="左右摆幅">Sway angle</span><input id="sway" type="range" min="0" max="32" step="1"><output></output></label>
+<label class="line"><span data-zh="往返周期">Sway period</span><input id="period" type="range" min="3" max="12" step=".5"><output></output></label>
+<label class="line"><span data-zh="悬停转速">Hover spin</span><input id="fast" type="range" min="10" max="72" step="1"><output></output></label>
+<label class="line"><span data-zh="悬浮高度">Hover lift</span><input id="lift" type="range" min="0" max="12" step="1"><output></output></label>
 </details>
 <p id="size" aria-live="polite"></p>
-<div class="line"><button id="reset">恢复默认</button><button id="copy">复制选款参数</button></div>
-<input readonly hidden id="manual" aria-label="手动复制参数">
+<div class="line"><button id="reset" data-zh="恢复默认">Reset</button><button id="copy" data-zh="复制选款参数">Copy settings</button></div>
+<input readonly hidden id="manual" aria-label="Copy settings manually" data-zh-label="手动复制参数">
 </aside>
-<dialog aria-label="互动"><button id="back" aria-label="回到玩具架" title="返回"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button></dialog>
+<dialog aria-label="Interactive toy" data-zh-label="互动"><button id="back" aria-label="Back to the shelf" data-zh-label="回到玩具架" title="Back" data-zh-title="返回"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button></dialog>
 <script>
 'use strict';
+// English is the first-visit default, regardless of the browser locale.
+// The shelf also passes its language to opaque file:// and srcdoc frames.
+const language=(()=>{
+ const key='xianghe.ui.language.v1',box=document.querySelector('#language');
+ const valid=code=>code==='zh'||code==='en';
+ const explicit=new URLSearchParams(location.search).get('lang');
+ let saved;
+ try{saved=localStorage.getItem(key)}catch{}
+ let code=valid(explicit)?explicit:valid(saved)?saved:'en';
+ const subscribers=[];
+ function watch(fn){subscribers.push(fn);fn(code)}
+ function render(){
+  document.documentElement.lang=code==='zh'?'zh-CN':'en';
+  for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lang===code));
+  for(const fn of subscribers)fn(code)
+ }
+ function set(value,remember=false){
+  if(!valid(value))return;
+  if(remember){
+   try{localStorage.setItem(key,value)}catch{}
+   // Retain an explicit sharing link, including any #cat or mode fragment.
+   try{
+    const url=new URL(location.href);
+    if(url.searchParams.has('lang')&&url.searchParams.get('lang')!==value){
+     url.searchParams.set('lang',value);history.replaceState(history.state,'',url)
+    }
+   }catch{}
+  }
+  if(code!==value){code=value;render()}
+ }
+ // Only marked content is translated. Keep input elements, SVGs and listeners intact.
+ for(const [data,attr] of [['zh',null],['zh-label','aria-label'],['zh-title','title'],['zh-description','content']]){
+  for(const el of document.querySelectorAll('[data-'+data+']')){
+   const en=attr?el.getAttribute(attr):el.textContent,zh=el.getAttribute('data-'+data);
+   subscribers.push(value=>{
+    const copy=value==='zh'?zh:en;
+    if(attr)el.setAttribute(attr,copy);else el.textContent=copy
+   })
+  }
+ }
+ box.addEventListener('click',e=>{
+  const button=e.target.closest('[data-lang]');if(!button)return;
+  set(button.dataset.lang,true);
+  if(window!==parent&&window.name==='xianghe-toy')parent.postMessage({scope:'toy',type:'language',language:code},'*')
+ });
+ render();
+ return {watch,set,get code(){return code}}
+})();
+function txt(en,zh){return language.code==='zh'?zh:en}
+
 const $=s=>document.querySelector(s);
-const toys=[{"id":"matrix-cat","slot":1,"hash":"cat","title":"小猫与矩阵","flight":true,"turntable":true,"url":"./toys/matrix-cat/index.html","data":null}];
+const toys=[{"id":"matrix-cat","slot":1,"hash":"cat","title":"小猫与矩阵","titleEn":"Matrix Cat","flight":true,"turntable":true,"url":"./toys/matrix-cat/index.html","data":null}];
 const feature=toys.find(t=>t.turntable)||toys[0];
 const designs=[{"id":"sketch","name":"铅笔线稿","width":18.75,"places":[[21.546,34.642],[46.935,35.64],[72.324,36.637],[21.546,58.518],[46.935,59.516],[72.324,60.513],[21.546,82.394],[46.935,83.391],[72.324,84.389]],"thumb":"img/sketch-thumb.webp","src":"","kb":0},{"id":"ash","name":"白蜡木","width":19.3,"places":[[22.469,36.062],[49.475,36.823],[76.481,37.585],[22.469,60.627],[49.475,61.388],[76.481,62.15],[22.469,85.177],[49.475,85.939],[76.481,86.7]],"thumb":"img/ash-thumb.webp","src":"img/ash.webp","kb":75},{"id":"pop","name":"圆角塑料","width":17.4,"places":[[22.356,36.526],[49.266,37.356],[76.177,38.186],[22.356,59.635],[49.266,60.465],[76.177,61.295],[22.356,82.872],[49.266,83.701],[76.177,84.531]],"thumb":"img/pop-thumb.webp","src":"img/pop.webp","kb":33},{"id":"plush","name":"蜜桃绒","width":17.5,"places":[[22.916,35.783],[49.398,36.461],[75.879,37.138],[22.916,60.588],[49.398,61.266],[75.879,61.943],[22.916,85.394],[49.398,86.071],[75.879,86.748]],"thumb":"img/plush-thumb.webp","src":"img/plush.webp","kb":107},{"id":"steel","name":"蓝色钢架","width":16.1,"places":[[18.615,36.817],[39.149,37.45],[59.672,38.083],[80.206,38.716],[18.615,60.986],[39.149,61.619],[59.672,62.252],[80.206,62.885],[18.615,85.155],[39.149,85.788],[59.672,86.421],[80.206,87.055]],"thumb":"img/steel-thumb.webp","src":"img/steel.webp","kb":52},{"id":"slim","name":"胡桃木层板","width":16.75,"places":[[23.021,33.494],[41.451,32.951],[59.409,32.421],[77.84,31.878],[23.021,58.474],[41.451,57.93],[59.409,57.4],[77.84,56.857],[23.021,83.453],[41.451,82.909],[59.409,82.379],[77.84,81.836]],"thumb":"img/slim-thumb.webp","src":"img/slim.webp","kb":44}];
 const key='he.toyshelf.v1',tuning={hertz:6,sway:16,period:6,fast:32,lift:7},settings={shelf:'sketch',slot:feature.slot,scale:100,...tuning};
@@ -245,7 +325,7 @@ marks+='</g></svg>';
 function save(){
  Object.assign(settings,{shelf:designs[current].id,slot:slot+1,scale:zoom});
  try{localStorage.setItem(key,JSON.stringify(settings))}catch{}
- $('#manual').hidden=true;$('#copy').textContent='复制选款参数'
+ $('#manual').hidden=true;$('#copy').textContent=txt('Copy settings','复制选款参数')
 }
 function position(){
  const d=designs[current],w=d.width*zoom/100;
@@ -262,12 +342,14 @@ function position(){
  Array.from(slots.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===slot));
  save();
 }
+const namesEn={sketch:'Pencil',ash:'White ash',pop:'Plastic',plush:'Plush',steel:'Blue steel',slim:'Walnut'};
+const shelfName=d=>txt(namesEn[d.id],d.name);
 function updateMenu(){
  const d=designs[current];
  list.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===current));
- $('#size').textContent=d.name+'  ·  '+d.places.length+' 个位置  ·  '+(d.id==='sketch'?'本地绘制，无额外下载':'架子 '+d.kb+' KB');
+ $('#size').textContent=shelfName(d)+'  ·  '+d.places.length+txt(' slots',' 个位置')+'  ·  '+(d.id==='sketch'?txt('Drawn locally','本地绘制，无额外下载'):txt('Shelf ','架子 ')+d.kb+' KB');
  slots.style.setProperty('--cols',d.places.length/3);slots.replaceChildren();
- d.places.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','位置 '+(i+1));b.setAttribute('aria-pressed',slot===i);b.onclick=()=>{slot=i;position()};slots.append(b)})
+ d.places.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',txt('Slot ','位置 ')+(i+1));b.setAttribute('aria-pressed',slot===i);b.onclick=()=>{slot=i;position()};slots.append(b)})
 }
 async function choose(index,initial=false){
  const job=++revision, d=designs[index],src=d.id==='sketch'?sketch():d.src;
@@ -285,8 +367,8 @@ async function choose(index,initial=false){
 function buildMenu(){
  if(list.childElementCount)return;
  designs.forEach((d,i)=>{
-  const b=document.createElement('button');b.className='option';b.title=(i+1)+' · '+d.name;
-  const im=new Image();im.alt='';im.src=d.thumb;b.append(im,d.name);
+  const b=document.createElement('button');b.className='option';b.title=(i+1)+' · '+shelfName(d);
+  const im=new Image();im.alt='';im.src=d.thumb;b.append(im,shelfName(d));
   b.onclick=()=>choose(i);list.append(b)
  });updateMenu()
 }
@@ -296,7 +378,7 @@ function clampMenu(x,y){
 }
 let grabbed=null,placed=false;
 function openMenu(show){
- menu.hidden=!show;switcher.setAttribute('aria-expanded',show);switcher.setAttribute('aria-label',show?'关闭玩具架调试菜单':'打开玩具架调试菜单');
+ menu.hidden=!show;switcher.setAttribute('aria-expanded',show);switcher.setAttribute('aria-label',show?txt('Close shelf settings','关闭玩具架调试菜单'):txt('Open shelf settings','打开玩具架调试菜单'));
  if(show){
   buildMenu();
   if(!placed)clampMenu(innerWidth<=650?(innerWidth-menu.offsetWidth)/2:24,innerWidth<=650?14:innerHeight/2-menu.offsetHeight/2);
@@ -318,7 +400,7 @@ scale.oninput=()=>{zoom=Number(scale.value);position()};
 $('#reset').onclick=()=>{zoom=100;slot=feature.slot-1;Object.assign(settings,tuning);updateTuning();choose(0)};
 $('#copy').onclick=async()=>{
  const val=JSON.stringify(settings);
- try{await navigator.clipboard.writeText(val);$('#copy').textContent='已复制'}catch{
+ try{await navigator.clipboard.writeText(val);$('#copy').textContent=txt('Copied','已复制')}catch{
   const m=$('#manual');m.value=val;m.hidden=false;m.focus();m.select()
  }
 };
@@ -342,7 +424,7 @@ function openToy(toy=feature){
  cameFromShelf=fromHash()!==toy;
  if(cameFromShelf){try{history.pushState({toy:toy.id},'','#'+toy.hash)}catch{location.hash=toy.hash}}
  const frame=guest=document.createElement('iframe');
- frame.title=toy.title;demo.setAttribute('aria-label',toy.title);
+ frame.title=txt(toy.titleEn,toy.title);demo.setAttribute('aria-label',frame.title);
  frame.name='xianghe-toy';
  if(!toy.flight)frame.onload=()=>{
   if(guest!==frame||flight!=='loading')return;
@@ -392,12 +474,13 @@ window.addEventListener('message',e=>{
  const {type,yaw}=e.data;
  if(type==='ready'&&flight==='loading'){
   clearTimeout(watchdog);flight='entering';motionChanged();
-  dispatchFlight('start',{spot:shelfSpot()});
+  dispatchFlight('start',{spot:shelfSpot(),language:language.code});
  }else if(type==='show'&&flight==='entering'){
   demo.className='presented';dispatchFlight('play')
  }else if(type==='arrived'&&flight==='entering'){
   flight='playing';demo.className='presented interactive';guest.focus({preventScroll:true});
  }else if(type==='home'&&flight==='leaving')finishTravel(yaw);
+ else if(type==='language')language.set(e.data.language,true);
  else if(type==='back')closeToy();
  else if(type==='error')finishTravel()
 });
@@ -549,8 +632,8 @@ reduce.addEventListener('change',motionChanged);
 new ResizeObserver(motionChanged).observe($('.display'));
 new ResizeObserver(()=>{if(renderer)drawCat()}).observe(cat);
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;motionChanged()}).observe($('.display'));
-const units={hertz:' 帧/秒',sway:'°',period:' 秒',fast:' 转/分',lift:'%'};
 function updateTuning(){
+ const units={hertz:txt(' fps',' 帧/秒'),sway:'°',period:txt(' s',' 秒'),fast:txt(' rpm',' 转/分'),lift:'%'};
  for(const [key,unit] of Object.entries(units)){
   const input=$('#'+key);
   input.value=settings[key];input.nextElementSibling.textContent=settings[key]+unit;
@@ -561,7 +644,7 @@ function updateTuning(){
  }
 }
 $('#motion').ontoggle=()=>{if(!menu.hidden)clampMenu(menu.offsetLeft,menu.offsetTop)};
-updateTuning();
+
 
 function shelfSpot(){
  const b=cat.getBoundingClientRect(),live=cat.classList.contains('live'),c=spin.getBoundingClientRect();
@@ -572,6 +655,15 @@ function shelfSpot(){
   viewport:[innerWidth,innerHeight],reduce:reduce.matches};
 }
 
+language.watch(()=>{
+ if(menu.hidden===false)switcher.setAttribute('aria-label',txt('Close shelf settings','关闭玩具架调试菜单'));
+ Array.from(list.children).forEach((button,i)=>{
+  const label=shelfName(designs[i]);button.lastChild.nodeValue=label;button.title=(i+1)+' · '+label
+ });
+ if(guest&&selected){guest.title=txt(selected.titleEn,selected.title);demo.setAttribute('aria-label',guest.title)}
+ updateTuning();updateMenu();
+ if(!menu.hidden)clampMenu(menu.offsetLeft,menu.offsetTop)
+});
 choose(current,true).then(()=>{if(fromHash())openToy(fromHash())});
 const turntable=document.createElement('script');turntable.src='./turntable.js';document.head.append(turntable);
 
